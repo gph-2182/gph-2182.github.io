@@ -31,11 +31,11 @@ execute:
 ::: {.column width="50%"}
 ### Today's Roadmap
 
-1. **Code Quality:** readable code, functions, benchmarking.
+1. **Code Quality:** readable code.
 2. **Reproducible Repositories:** could a stranger re-run your report? 👥
 3. **The AI-Use Appendix:** verification you can show.
 4. **Project Workshop:** peer review and consultation clinic. 👥
-5. **AI Corner:** The appendix entry that verified nothing.
+5. **AI Corner:** the appendix entry that verified nothing (one slide).
 
 👥 Two paired exercises today; the rest is demo, so follow along.
 :::
@@ -53,16 +53,13 @@ execute:
 #| include: false
 library(dplyr)
 library(purrr)
-library(ggplot2)
 library(r02pro)
-library(microbenchmark)
 # Keep printed tibbles short enough to fit on a slide
 options(tibble.print_min = 6, tibble.print_max = 6, pillar.max_footer_lines = 1)
-theme_set(theme_minimal(base_size = 18))
 ```
 
 
-# Cycle 1: Code Quality, Profiling & Benchmarking {background-color="#2c3e50"}
+# Cycle 1: Code Quality {background-color="#2c3e50"}
 
 ## Code Quality Is Part of the Grade
 
@@ -99,114 +96,6 @@ gm |>
 * Same numbers, and each line says what it does.
 * Column names describe the result (`mean_life_exp`, not `x`).
 
----
-
-## Don't Repeat Yourself: Write a Function
-
-```{r}
-#| error: true
-mean_ci <- function(x, conf = 0.95) {
-  if (!is.numeric(x)) stop("`x` must be numeric.")
-  if (conf <= 0 || conf >= 1) stop("`conf` must be between 0 and 1.")
-  x <- x[!is.na(x)]
-  se <- sd(x) / sqrt(length(x))
-  z <- qnorm(1 - (1 - conf) / 2)
-  round(c(mean = mean(x), lower = mean(x) - z * se, upper = mean(x) + z * se), 2)
-}
-rbind(y1999 = mean_ci(gm$life_expectancy[gm$year == 1999]),
-      y2019 = mean_ci(gm$life_expectancy[gm$year == 2019]))
-mean_ci(gm$continent)
-```
-
----
-
-## Three Ways to Get Daily Counts
-
-Turning **cumulative** counts into daily counts:
-
-```{r}
-set.seed(2182)
-cumulative <- cumsum(rpois(1000, lambda = 50))   # 1,000 days of cumulative cases
-
-daily_grow <- function(x) {          # grows the result one element at a time
-  out <- c()
-  for (i in 2:length(x)) out <- c(out, x[i] - x[i - 1])
-  out
-}
-daily_prealloc <- function(x) {      # makes room for the result first
-  out <- numeric(length(x) - 1)
-  for (i in 2:length(x)) out[i - 1] <- x[i] - x[i - 1]
-  out
-}
-# Third way: the built-in, vectorized diff(cumulative)
-```
-
----
-
-## How Long Does It Take? `system.time()`
-
-```{r}
-all.equal(daily_grow(cumulative), diff(cumulative))      # same answer first
-all.equal(daily_prealloc(cumulative), diff(cumulative))
-
-system.time(for (k in 1:100) daily_grow(cumulative))     # 100 runs
-```
-
-* `elapsed` is wall-clock seconds. One timing is noisy: the next run may differ.
-
----
-
-## `microbenchmark()`: Compare Precisely
-
-```{r}
-set.seed(1)
-mb <- microbenchmark(
-  grow     = daily_grow(cumulative),
-  prealloc = daily_prealloc(cumulative),
-  diff     = diff(cumulative),
-  times = 100
-)
-print(mb, unit = "us", signif = 3)
-```
-
-```{r}
-#| include: false
-med <- summary(mb, unit = "us")$median
-names(med) <- summary(mb)$expr
-```
-
-* Each expression runs 100 times; times are in microseconds (millionths of a second).
-* Here `diff()` is about `r round(med[["grow"]] / med[["diff"]])` times faster than growing a vector in a loop.
-
----
-
-## Seeing the Benchmark
-
-```{r}
-#| fig-width: 10
-#| fig-height: 4.2
-#| fig-align: center
-autoplot(mb)
-```
-
-* Log scale: each grid step is a factor of 10. Your timings differ from mine; the **ranking** does not.
-
----
-
-## Profiling: Find the Slow Step First
-
-```r
-# Run in RStudio: profvis opens an interactive viewer, so it cannot run in slides
-library(profvis)
-profvis({
-  states <- readr::read_csv("data/us-states.csv")
-  daily  <- daily_grow(states$cases)
-})
-```
-
-* `profvis` shows how long each line took. Fix the **slowest** line, nothing else.
-* For a project report, clear and correct beats fast: optimize only what is actually slow.
-* Rule of thumb: **vectorized** functions (`diff()`, `cumsum()`, `mean()`) beat loops; never grow a vector inside a loop.
 
 
 # Cycle 2: Reproducible Repositories for Scientific Audit {background-color="#2c3e50"}
@@ -218,26 +107,6 @@ profvis({
 * That is what a journal's reproducibility check does, and what your grader does.
 * The rubric asks for a report that **renders from a fresh clone with no errors**.
 * A "fresh clone" has only what you committed: no files on your Desktop, no objects in your Environment, no packages loaded by hand.
-
----
-
-## A Reproducible Project Layout
-
-```{r}
-#| echo: false
-proj <- file.path(tempdir(), "final-project")
-dir.create(file.path(proj, "data"), recursive = TRUE, showWarnings = FALSE)
-invisible(file.create(file.path(proj, c("README.md", "report.qmd", "report.html",
-  "final-project.Rproj", ".gitignore", "data/README.md", "data/us-states.csv"))))
-```
-
-```{r}
-list.files(proj, recursive = TRUE, all.files = TRUE)
-```
-
-* `README.md`: who, which data, how to run. `data/README.md`: the data dictionary.
-* `report.qmd` plus the rendered `report.html`, committed together.
-* `.Rproj` opens RStudio **in this folder**; `.gitignore` keeps clutter out.
 
 ---
 
@@ -305,16 +174,6 @@ check_report(demo_file)
 
 ---
 
-## Other Reproducibility Habits
-
-* **Seed once**, near the top, before any randomness (Week 10).
-* **No hidden state:** restart R before rendering; the report must create every object it uses.
-* **Commit the data** your report reads (under 50 MB per file) and the rendered `report.html`.
-* **End with `sessionInfo()`** (already in the template): it records R and package versions.
-* **Render, then commit, then push**, so `report.html` always matches `report.qmd`.
-
----
-
 ## 👥 Paired Exercise 1: Reproducibility Audit (10 min)
 
 ::: {.columns}
@@ -339,16 +198,9 @@ check_report(demo_file)
 
 # Cycle 3: Responsible AI Auditing & the AI-Use Appendix {background-color="#2c3e50"}
 
-## Why an AI-Use Appendix?
-
-* AI assistants are **allowed** in the project; every substantive use must be **disclosed**.
-* The appendix is worth **15 points**: as much as the video.
-* It is graded on **verification**, not on how much or how little AI you used.
-* Not using AI is fine: say so, and document how you verified two key results instead.
-
----
-
 ## What Each Entry Records
+
+The appendix is worth **15 points** and is graded on **verification**, not on how much AI you used. No AI? Say so, and show how you checked two key results.
 
 | Column | What to write |
 |:---|:---|
@@ -358,17 +210,6 @@ check_report(demo_file)
 | **How I verified it** | The concrete check, and what it showed. |
 
 Plus at least one entry where the AI was **wrong, incomplete, or needed changes**, with a sentence on what you learned.
-
----
-
-## Four Ways to Verify
-
-1. **Known value:** run it on a tiny input whose answer you can work out by hand.
-2. **Documentation:** read the help page (`?cut`) for the arguments the AI chose.
-3. **Second method:** compute the same thing another way and compare.
-4. **Edge cases:** boundaries, zeros, `NA`, empty groups, negative numbers.
-
-"It ran without errors" is **not** a verification.
 
 ---
 
@@ -428,19 +269,7 @@ identical(as.character(age_group(test_ages)), by_hand)
 
 : {tbl-colwidths="[12,30,58]"}
 
----
 
-## Make the Verification Visible
-
-```{r}
-#| label: check-age
-# Verification for AI-use appendix entry 2: boundaries of age_group()
-stopifnot(identical(as.character(age_group(c(0, 17, 18, 64, 65))),
-                    c("child", "child", "adult", "adult", "senior")))
-```
-
-* `stopifnot()` prints nothing when the check passes and **stops the render** if it ever fails.
-* Point to the chunk label from your appendix: the grader can see the check, not just read about it.
 
 # Cycle 4: Project Workshop + AI Corner {background-color="#2c3e50"}
 
@@ -456,49 +285,10 @@ daily <- states |>
 
 **"How I verified it":** *"I checked `new_cases` against the NYT daily figures for every state; all values were correct and non-negative."*
 
-Sounds thorough. Paste it in?
-
-## AI Corner: Auditing the Claim {background-color="#8e44ad"}
-
-```{r}
-states <- tibble(state = rep(c("State A", "State B"), each = 3),
-                 date  = rep(as.Date("2020-03-20") + 0:2, 2),
-                 cases = c(80, 130, 160, 10, 14, 23))     # toy cumulative counts
-states |> arrange(state, date) |> mutate(new_cases = cases - lag(cases))
-```
-
-1. No `group_by(state)`: the first day of State B subtracts State A's last count.
-2. The NYT files have **no** daily figures to check against, and real revisions make some daily counts negative.
-3. Nobody ran the check the entry describes: the AI **wrote a verification it never did**.
-
-## AI Corner: The Audited Version {background-color="#8e44ad"}
-
-::: {.columns}
-::: {.column width="55%"}
-```{r}
-daily <- states |>
-  arrange(state, date) |>
-  group_by(state) |>
-  mutate(new_cases = cases - lag(cases)) |>
-  ungroup()
-
-# Check: per state, daily counts add up
-daily |>
-  group_by(state) |>
-  summarize(sum_new = sum(new_cases, na.rm = TRUE),
-            last_minus_first = last(cases) - first(cases))
-```
-:::
-
-::: {.column width="45%"}
-* Group by state, so differences never cross states.
-* A check that was **actually run**: daily counts add up to the change in the cumulative count.
-* Honest entry: "Rejected the ungrouped version; verified with the sum check in chunk `check-daily`."
+Sounds thorough. Paste it in? **No:** the code never groups by state, and the NYT files have no daily figures to check against. The AI **wrote a verification it never did**.
 
 ::: {.callout-important}
 *Never let the AI write the "How I verified it" column. Only you know what you checked.*
-:::
-:::
 :::
 
 ---
