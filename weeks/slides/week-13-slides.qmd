@@ -32,10 +32,12 @@ execute:
 ### Today's Roadmap
 
 1. **Code Quality:** readable code, functions, benchmarking.
-2. **Reproducible Repositories:** could a stranger re-run your report?
+2. **Reproducible Repositories:** could a stranger re-run your report? 👥
 3. **The AI-Use Appendix:** verification you can show.
-4. **Project Workshop:** peer review and consultation clinic.
+4. **Project Workshop:** peer review and consultation clinic. 👥
 5. **AI Corner:** The appendix entry that verified nothing.
+
+👥 Two paired exercises today; the rest is demo, so follow along.
 :::
 
 ::: {.column width="50%"}
@@ -206,29 +208,6 @@ profvis({
 * For a project report, clear and correct beats fast: optimize only what is actually slow.
 * Rule of thumb: **vectorized** functions (`diff()`, `cumsum()`, `mean()`) beat loops; never grow a vector inside a loop.
 
----
-
-## 👥 Paired Exercise 1: Faster Daily Counts (10 min)
-
-::: {.columns}
-::: {.column width="55%"}
-### Task
-
-1. Write `daily_grow()`, `daily_prealloc()`, and use `diff()` on the `cumulative` vector from the worksheet.
-2. Check all three agree with `all.equal()`.
-3. Benchmark them with `microbenchmark(times = 50)` and draw `autoplot()`.
-4. Rewrite the messy one-liner in the worksheet as a readable pipeline.
-:::
-
-::: {.column width="45%"}
-### Checklist
-
-* Same answer **before** comparing speed.
-* Quote speed-ups with inline R, not by hand.
-* Then look at your own project: any copy-pasted code that should be a function?
-:::
-:::
-
 
 # Cycle 2: Reproducible Repositories for Scientific Audit {background-color="#2c3e50"}
 
@@ -336,7 +315,7 @@ check_report(demo_file)
 
 ---
 
-## 👥 Paired Exercise 2: Reproducibility Audit (10 min)
+## 👥 Paired Exercise 1: Reproducibility Audit (10 min)
 
 ::: {.columns}
 ::: {.column width="55%"}
@@ -463,30 +442,6 @@ stopifnot(identical(as.character(age_group(c(0, 17, 18, 64, 65))),
 * `stopifnot()` prints nothing when the check passes and **stops the render** if it ever fails.
 * Point to the chunk label from your appendix: the grader can see the check, not just read about it.
 
----
-
-## 👥 Paired Exercise 3: Verify, Then Disclose (10 min)
-
-::: {.columns}
-::: {.column width="55%"}
-### Task
-
-1. The worksheet gives an AI-written `bmi_category()` (CDC cut-offs 18.5, 25, 30). Test it on the boundary values.
-2. Find the bug, fix it, and confirm the fix with a `case_when()` version.
-3. Add a `stopifnot()` check that would catch the bug.
-4. Write the appendix entry for this use, in the worksheet's table format.
-:::
-
-::: {.column width="45%"}
-### Checklist
-
-* Test **exactly** at each cut-off.
-* Read `?cut` before guessing.
-* The entry names the concrete check and its result.
-:::
-:::
-
-
 # Cycle 4: Project Workshop + AI Corner {background-color="#2c3e50"}
 
 ## AI Corner: The Appendix Entry That Verified Nothing {background-color="#8e44ad"}
@@ -602,7 +557,7 @@ Questions about your own question, data, or figures are the best use of this tim
 
 ---
 
-## 👥 Paired Exercise 4: Peer Review + AI Audit (40 min)
+## 👥 Paired Exercise 2: Peer Review (40 min)
 
 ::: {.columns}
 ::: {.column width="55%"}
@@ -610,8 +565,7 @@ Questions about your own question, data, or figures are the best use of this tim
 
 1. Run the **fresh-clone test** on your own repository.
 2. Peer review, two rounds of 20 minutes: record the checklist for your partner's draft in the worksheet's `review` table.
-3. List your partner's top three fixes.
-4. AI Corner: run the ungrouped code on the toy `states` data, show the cross-state error, and fix it.
+3. List your partner's one strength and top three fixes.
 :::
 
 ::: {.column width="45%"}
