@@ -71,32 +71,26 @@ writeLines(ai_code, demo_file)
 
 # Exercise 2: Peer Review (Cycle 4)
 
-**Fresh-clone test.** In the Terminal, clone your project repository into a new folder and render it (see the slides). Did it render? If not, what was missing?
+Your partner opens their rendered `report.html` on their own laptop and hands it to you. Read it for about 15 minutes and answer below; then swap. No code needed here.
+
+**Partner's name:**
+
+1. **Question.** In one sentence, what question is this report answering?
+
+    *Your answer:*
+
+2. **Figures.** Which figure is clearest, and which one needs work (labels, units, one clear point)?
+
+    *Your answer:*
+
+3. **AI-use appendix.** Does every entry name a concrete check and what it showed? Which entry is weakest?
+
+    *Your answer:*
+
+4. **Top fix.** What is the single most important fix before Dec 16? Name the rubric row. Add one strength too.
+
+    *Your answer:*
+
+**Fresh-clone test (optional; do after class if time runs short).** In RStudio, clone your own project repository into a new folder (File > New Project > Version Control > Git) and render `report.qmd`. Did it render? If not, what was missing?
 
 *Your answer:*
-
-**Peer review.** Review your partner's draft against the rubric, one round each.
-
-```{r}
-#| label: ex2-data
-review <- tibble(
-  rubric_row = c("Introduction", "Packages & data prep", "Exploratory analysis",
-                 "Function + simulation/model", "Summary",
-                 "Reproducibility & code", "AI-use appendix"),
-  points = c(5, 15, 20, 10, 5, 15, 15)
-)
-```
-
-```{r}
-#| label: ex2-peer-review
-# Partner's name (as a comment):
-# 1. Add a column status to review with mutate(): "done", "partly", or
-#    "missing" for each rubric row of your partner's current draft
-# 2. Add a column note: one specific sentence per row (name the figure,
-#    chunk, or line you mean)
-# 3. Use filter() to list the rows that are not "done", and sum their points:
-#    how many points are still at stake?
-# 4. Write your partner's ONE strength and TOP THREE fixes as comments below,
-#    each fix tied to a rubric row
-
-```

@@ -505,43 +505,37 @@ daily |>
 
 ## Peer Review: How It Works
 
-* Pair up with someone **outside** your usual partner if you can.
-* **Round 1 (20 min):** the author shows the draft; the reviewer works through the checklist and records it in the worksheet.
-* **Round 2 (20 min):** swap roles.
-* The reviewer drives the checklist; the author answers questions but does not defend.
-* End each round with **one strength** and **the top three fixes**, each tied to a rubric row.
+Your repository is private, so your partner reviews **on your laptop**:
+
+1. **Author:** open your rendered `report.html` and hand your laptop to your partner.
+2. **Reviewer (15 min):** read the report and answer the **4 questions** in **your own** worksheet.
+3. **Last few minutes:** the reviewer tells the author **one strength** and **the top fix**. The author listens and takes notes; no defending.
+4. **Swap** and repeat (15 min).
+5. **Remaining time:** start on your own top fix, or bring a question to the clinic.
 
 ---
 
-## The Reviewer's Checklist
+## The Reviewer's 4 Questions
 
-| Rubric row | Points | Ask |
-|:---|---:|:---|
-| Introduction | 5 | Can I state the question in one sentence? |
-| Packages & data prep | 15 | One package chunk? Source cited? Steps explained? |
-| Exploratory analysis | 20 | Labelled figures with units? One point each? |
-| Function + simulation/model | 10 | Checked function used twice? Plan for the rest? |
-| Summary | 5 | Planned, or already drafted? |
-| Reproducibility & code | 15 | Fresh-clone test passes? Inline R for numbers? |
-| AI-use appendix | 15 | Each entry has a concrete verification? |
+1. **Question:** In one sentence, what question is this report answering?
+2. **Figures:** Which figure is clearest? Which one needs work (labels, units, one clear point)?
+3. **AI-use appendix:** Does every entry name a concrete check and what it showed?
+4. **Top fix:** What is the single most important fix before Dec 16? Name the rubric row.
 
-The video (15 points) is not reviewed today.
+Be specific: name the figure or section you mean.
 
 ---
 
-## The Fresh-Clone Test
+## The Fresh-Clone Test (at home if time runs short)
 
-Run in the **Terminal** (it needs git, so it cannot run in these slides). Copy your repository's URL from the green **Code** button on GitHub:
+Does your report render from only what you pushed? Check it in RStudio:
 
-```bash
-cd ~/Desktop
-git clone <your-repository-URL> fresh-copy
-cd fresh-copy
-quarto render report.qmd
-```
+1. Copy your repository's URL from the green **Code** button on GitHub.
+2. **File > New Project > Version Control > Git**, paste the URL, and save it in a **new** folder (e.g. `fresh-copy` on your Desktop).
+3. Open `report.qmd` and click **Render**.
 
-* Renders here? Then a grader's clone renders too. Fails? Look for a file you never committed or an absolute path.
-* Delete `fresh-copy` afterwards so you never edit the wrong folder.
+* Renders? Then a grader's clone renders too. Fails? Look for a file you never committed or an absolute path.
+* Close and delete `fresh-copy` afterwards so you never edit the wrong folder.
 
 ---
 
@@ -557,23 +551,23 @@ Questions about your own question, data, or figures are the best use of this tim
 
 ---
 
-## 👥 Paired Exercise 2: Peer Review (40 min)
+## 👥 Paired Exercise 2: Peer Review (30 min + 10 min fixes)
 
 ::: {.columns}
 ::: {.column width="55%"}
 ### Task
 
-1. Run the **fresh-clone test** on your own repository.
-2. Peer review, two rounds of 20 minutes: record the checklist for your partner's draft in the worksheet's `review` table.
-3. List your partner's one strength and top three fixes.
+1. Author opens `report.html`; reviewer answers the 4 questions in their own worksheet (15 min).
+2. Reviewer shares one strength and the top fix.
+3. Swap roles (15 min), then spend 10 minutes on your own top fix.
 :::
 
 ::: {.column width="45%"}
 ### Checklist
 
-* Be specific: name the figure, chunk, or line.
-* Tie every fix to a rubric row.
-* Leave with a to-do list for your own draft.
+* Be specific: name the figure or section.
+* Tie the top fix to a rubric row.
+* Fresh-clone test: in class if time allows, otherwise at home.
 :::
 :::
 
