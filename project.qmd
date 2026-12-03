@@ -30,8 +30,8 @@ the instructor well before the deadline.
 3. **Pick your dataset** from the menu below and submit a
    [dataset proposal](#dataset-proposal-5-points) in `proposal.md` by
    **Wednesday, November 18**.
-4. **Once it is approved, write `report.qmd`**, render it to `report.html`, and push often with
-   `gph_submit()` (or commit and push from the Git tab). Every push is a backup.
+4. **Once it is approved, write `report.qmd`**, render it to `report.html` (or to `report.pdf` if you
+   cannot render to HTML), and push often with `gph_submit()` (or commit and push from the Git tab). Every push is a backup.
 
 The starter repository contains:
 
@@ -208,7 +208,7 @@ you cannot explain is not allowed, whether it came from an AI or a person.
 | **Exploratory analysis** | Goes beyond the raw data (new variables, groups, reshaping, joins); at least three purposeful, well-labeled figures and one well-built table; insights explained with numbers from inline R. | 15 |
 | **Functions + simulation or modeling** | A reusable, checked custom function used more than once; a simulation or regression that fits the question, correctly interpreted, with limitations. | 10 |
 | **Summary** | Question, approach, findings, implications, limitations, next steps. | 5 |
-| **Reproducibility & code quality** | Renders from a fresh clone with no errors; relative paths only (no `setwd()`, no `install.packages()` in the report); seed set once for any randomness; readable, commented, well-organized code; `report.html` matches `report.qmd`. | 15 |
+| **Reproducibility & code quality** | Renders from a fresh clone with no errors; relative paths only (no `setwd()`, no `install.packages()` in the report); seed set once for any randomness; readable, commented, well-organized code; the rendered report (`report.html`, or `report.pdf`) matches `report.qmd`. | 15 |
 | **Video walkthrough** | At most 5 minutes; covers question, data, key figures, main finding, and a reflection; clear and audible; link works. | 15 |
 | **AI-use appendix** | Every use disclosed with what was asked and kept; concrete verification for each; at least one documented AI error or fix, with reflection (or, if no AI used, two documented verifications). | 15 |
 | | **Total** | **100** |
@@ -235,7 +235,7 @@ Drop-in help is available in instructor and CA office hours throughout.
 ## Submission checklist
 
 - [ ] `report.qmd` renders from top to bottom with no errors on a fresh clone.
-- [ ] `report.html` is rendered from the final `report.qmd` and committed.
+- [ ] `report.html` (or `report.pdf`, if you cannot render to HTML) is rendered from the final `report.qmd` and committed.
 - [ ] Any data files you use (other than R packages) are in `data/` and read with relative paths.
 - [ ] `gph_proposal()` says your dataset proposal is approved, and your report uses that dataset and question.
 - [ ] `README.md` has your name, NetID, working video link, and signed integrity statement.

@@ -42,7 +42,7 @@ execute:
 ### Today's Milestones
 
 * 🎤 **Lightning talks:** a work-in-progress share. They are **not** graded as part of the project; they count toward today's in-class credit.
-* 💻 Have your rendered `report.html` open and ready on your laptop.
+* 💻 Have your rendered `report.html` (or `report.pdf`) open and ready on your laptop.
 * 🎯 **Final project:** due date and submission checklist on the course website.
 :::
 :::
@@ -500,7 +500,7 @@ continent_pop(gm, 2019)
 ## Finishing the Final Project
 
 * **Fresh-clone test** once more, after your last change.
-* Re-render, so `report.html` matches `report.qmd`; then commit and push.
+* Re-render, so `report.html` (or `report.pdf`) matches `report.qmd`; then commit and push.
 * `README.md`: name, NetID, dataset, a **working** video link, signed integrity statement.
 * AI-use appendix is the **last section**, with a concrete check for every entry.
 * The due date and full checklist are on the Project page of the course website. Your last push before the deadline is graded.
