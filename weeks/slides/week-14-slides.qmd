@@ -31,17 +31,18 @@ execute:
 ::: {.column width="50%"}
 ### Today's Roadmap
 
-1. **Lightning Talks, Round 1:** two minutes each.
-2. **R Packages:** `usethis`, `roxygen2`, `devtools`.
-3. **Shiny:** interactive dashboards from R.
-4. **Lightning Talks, Round 2** and course wrap-up.
-5. **AI Corner:** The dashboard that lost a factor of 1,000.
+1. **Check in**, then a short **preview**: R packages and Shiny.
+2. Move to your **group's seats**.
+3. **Lightning talks** in small groups, all at once.
+4. **Showcase:** a few projects for the whole class.
+5. **AI Corner** and course wrap-up.
 :::
 
 ::: {.column width="50%"}
 ### Today's Milestones
 
 * 🎤 **Lightning talks:** a work-in-progress share. They are **not** graded as part of the project; they count toward today's in-class credit.
+* 💻 Have your rendered `report.html` open and ready on your laptop.
 * 🎯 **Final project:** due date and submission checklist on the course website.
 :::
 :::
@@ -57,54 +58,7 @@ theme_set(theme_minimal(base_size = 18))
 ```
 
 
-# Cycle 1: Lightning Talks, Round 1 {background-color="#2c3e50"}
-
-## Lightning Talks: The Format
-
-* **Two minutes**, strictly timed. Show your rendered report or one slide.
-* Cover four things:
-  1. Your **question**, in one sentence.
-  2. Your **data**, in one sentence.
-  3. **One figure** and what it shows.
-  4. **One open problem**: something you are stuck on or still deciding.
-* Work in progress is the point: unfinished analyses get the most useful feedback.
-
----
-
-## Your Job in the Audience
-
-For each talk you log in the worksheet, write down:
-
-* **One strength:** a figure, a question, or a choice that worked.
-* **One suggestion or question:** specific enough to act on ("label the y-axis with units," not "make it clearer").
-* If you know an answer to the speaker's open problem, find them at the break.
-
-The talk order is announced in class. Half the class presents now, half in Cycle 4.
-
----
-
-## 👥 Paired Exercise 1: Feedback Log (10 min, after the round)
-
-::: {.columns}
-::: {.column width="55%"}
-### Task
-
-1. During the talks, log at least **three** talks in the worksheet's `talk_log` tibble: speaker, question, strength, suggestion.
-2. With your partner, compare logs: which suggestion came up most often?
-3. If you presented, write down the feedback you received and **one change** you will make to your report.
-:::
-
-::: {.column width="45%"}
-### Checklist
-
-* One row per talk.
-* Suggestions are actions, not judgments.
-* Keep adding rows in Round 2.
-:::
-:::
-
-
-# Cycle 2: From Functions to an R Package {background-color="#2c3e50"}
+# Preview: R Packages and Shiny {background-color="#2c3e50"}
 
 ## Why Write a Package?
 
@@ -172,21 +126,6 @@ rate_per_100k <- function(cases, population) {
 
 ---
 
-## The Function at Work
-
-```{r}
-#| error: true
-rate_per_100k(cases = 250, population = 1.2e6)
-rate_per_100k(cases = c(10, 40), population = c(5e4, 2e5))
-rate_per_100k(cases = 5, population = 0)
-```
-
-* Lines starting with `#'` are ordinary comments to R: the function runs as is.
-* `roxygen2` reads them to build the help page, `?rate_per_100k`.
-* `@export` makes the function visible to users of the package.
-
----
-
 ## Step 3: `devtools` Does the Rest
 
 ```r
@@ -203,44 +142,7 @@ devtools::install()    # install it; now library(phtools) works anywhere
 
 ---
 
-## Tests: Your Checks, Saved
-
-```{r}
-stopifnot(
-  rate_per_100k(1, 1e5) == 1,                        # a known value
-  all.equal(rate_per_100k(250, 1.2e6), 250 / 12),    # a second method
-  is.na(rate_per_100k(c(NA, 5), 1e5)[1])             # missing in, missing out
-)
-```
-
-* Silence means every check passed. In a package the same checks become `testthat` tests, for example `expect_equal(rate_per_100k(1, 1e5), 1)` in `tests/testthat/test-rates.R`.
-* `devtools::test()` reruns them after every change, so a fix never silently breaks something else.
-
 ---
-
-## 👥 Paired Exercise 2: A Documented Function (10 min)
-
-::: {.columns}
-::: {.column width="55%"}
-### Task
-
-1. Write `prop_ci(x, n, conf = 0.95)`: the share `x / n` with a normal-approximation confidence interval.
-2. Add input checks: `n` positive, `x` between 0 and `n`, `conf` between 0 and 1.
-3. Document it with `#'` comments: title, `@param` for each argument, `@return`, `@examples`.
-4. Test it with `stopifnot()` on a known value, and show one input check firing.
-:::
-
-::: {.column width="45%"}
-### Checklist
-
-* Standard error: `sqrt(p * (1 - p) / n)`.
-* Multiplier: `qnorm(1 - (1 - conf) / 2)`.
-* Optional, in the Console: `usethis::create_package()` in a scratch folder.
-:::
-:::
-
-
-# Cycle 3: Interactive Dashboards with Shiny {background-color="#2c3e50"}
 
 ## What Is Shiny?
 
@@ -252,7 +154,7 @@ stopifnot(
 
 ---
 
-## Step 1: Write the Logic as a Function
+## Shiny Step 1: Write the Logic as a Function
 
 ```{r}
 plot_country <- function(data, country_name, years = c(1950, 2019)) {
@@ -270,18 +172,7 @@ plot_country <- function(data, country_name, years = c(1950, 2019)) {
 
 ---
 
-## Testing the Function First
-
-```{r}
-#| fig-width: 10
-#| fig-height: 4.2
-#| fig-align: center
-plot_country(gm, "India", years = c(1960, 2019))
-```
-
----
-
-## Step 2: The `ui`
+## Shiny Step 2: The `ui`
 
 ```r
 # Shown, not run: an app only runs in RStudio
@@ -305,7 +196,7 @@ ui <- fluidPage(
 
 ---
 
-## Step 3: The `server`, Then Run
+## Shiny Step 3: The `server`, Then Run
 
 ```r
 # Shown, not run: an app only runs in RStudio
@@ -330,37 +221,166 @@ shinyApp(ui, server)   # opens the app; press Stop (or Esc) to end it
 * Options: **shinyapps.io** (free tier, one click from RStudio), **Posit Connect** at an organization, or **Shinylive**, which runs the app in the browser.
 * Static alternatives from this course: a Quarto report with `DT` tables (Week 12), or a parameterized report per state or country.
 
----
 
-## 👥 Paired Exercise 3: A Tiny Shiny App (10 min)
+
+# Find Your Group {background-color="#2c3e50"}
+
+## Find Your Group
+
+1. Not checked in yet? Do it now with today's PIN.
+2. The attendance screen shows your **pair number**.
+3. **Two pairs make one group:** pairs 1 and 2 are Group 1, pairs 3 and 4 are Group 2, and so on. If the last pair has no partner pair, it joins the group before it.
+4. Take your laptop and move to your group's seats on the map (next slide).
+5. Run `get_worksheet(14)` in your in-class repo while you wait.
+
+## Seating Map
+
+<div class="seat-map">
+<div class="seat-front">Front of the room (screen)</div>
+<div class="seat-row">Row 1: turn your chairs around to face row 2</div>
+<div class="seat-zones">
+<div><b>G1</b><span>pairs 1-2</span></div><div><b>G2</b><span>pairs 3-4</span></div><div><b>G3</b><span>pairs 5-6</span></div><div><b>G4</b><span>pairs 7-8</span></div><div><b>G5</b><span>pairs 9-10</span></div>
+</div>
+<div class="seat-row">Row 2: stay seated</div>
+<div class="seat-gap"></div>
+<div class="seat-row">Row 3: turn your chairs around to face row 4</div>
+<div class="seat-zones">
+<div><b>G6</b><span>pairs 11-12</span></div><div><b>G7</b><span>pairs 13-14</span></div><div><b>G8</b><span>pairs 15-16</span></div><div><b>G9</b><span>pairs 17-18</span></div><div><b>G10</b><span>pairs 19-20</span></div>
+</div>
+<div class="seat-row">Row 4: stay seated</div>
+</div>
+
+Groups fill from left to right, as seen from the front. Unused zones stay empty.
+
+
+# Lightning Talks in Small Groups {background-color="#2c3e50"}
+
+## Lightning Talks: The Format
+
+* **Three minutes to present, then three minutes of feedback** from your group. Everyone presents once.
+* Present on your own laptop. Order: **alphabetical by first name** within the group.
+* Cover four things:
+  1. Your **question**, in one sentence.
+  2. Your **data**, in one sentence.
+  3. **One figure** and what it shows.
+  4. **One open problem**: something you are stuck on or still deciding.
+
+## Your Job as a Listener
+
+For each talk in your group, add a row to `talk_log` (worksheet Exercise 1):
+
+* **One strength:** a figure, a question, or a choice that worked.
+* **One suggestion or question:** specific enough to act on ("label the y-axis with units," not "make it clearer").
+* Use the three feedback minutes to say these out loud, starting with the open problem.
+
+All groups run on **one shared timer**. A chime marks every switch.
+
+## Round Timer
+
+<div id="lt-timer" class="lt-timer">
+<div class="lt-phase" id="lt-phase">Ready: Round 1</div>
+<div class="lt-clock" id="lt-clock">3:00</div>
+<div class="lt-next" id="lt-next">Present, then feedback. Press Start.</div>
+<div class="lt-controls">
+<label>Rounds <select id="lt-rounds"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></label>
+<label>Minutes <select id="lt-mins"><option>2</option><option selected>3</option><option>4</option></select></label>
+<button id="lt-start">Start</button><button id="lt-skip">Skip</button><button id="lt-reset">Reset</button>
+</div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let phases = [], idx = 0, left = 0, timer = null, ctx = null;
+  function build() {
+    const n = +$("lt-rounds").value, s = +$("lt-mins").value * 60;
+    phases = [];
+    for (let r = 1; r <= n; r++) {
+      phases.push({label: "Round " + r + " of " + n + ": Present", secs: s, cls: "present"});
+      phases.push({label: "Round " + r + " of " + n + ": Feedback", secs: s, cls: "feedback"});
+    }
+    idx = 0; left = phases[0].secs;
+  }
+  function chime(times) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      for (let k = 0; k < times; k++) {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + k * 0.35;
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.start(t); o.stop(t + 0.32);
+      }
+    } catch (e) {}
+  }
+  function show() {
+    const m = Math.floor(left / 60), s = String(left % 60).padStart(2, "0");
+    $("lt-clock").textContent = m + ":" + s;
+    if (idx >= phases.length) {
+      $("lt-phase").textContent = "All rounds done"; $("lt-clock").textContent = "0:00";
+      $("lt-next").textContent = "Finish your talk_log, then back to your seats.";
+      $("lt-timer").className = "lt-timer done"; return;
+    }
+    const p = phases[idx];
+    $("lt-phase").textContent = p.label;
+    $("lt-timer").className = "lt-timer " + p.cls + (left <= 30 ? " warn" : "");
+    $("lt-next").textContent = p.cls === "present"
+      ? "Speaker: question, data, one figure, one open problem."
+      : "Group: one strength, one suggestion, help with the open problem.";
+  }
+  function tick() {
+    left -= 1;
+    if (left <= 0) {
+      idx += 1;
+      if (idx >= phases.length) { chime(3); stop(); show(); return; }
+      left = phases[idx].secs; chime(phases[idx].cls === "present" ? 2 : 1);
+    }
+    show();
+  }
+  function stop() { clearInterval(timer); timer = null; $("lt-start").textContent = "Start"; }
+  $("lt-start").onclick = function () {
+    if (timer) { stop(); $("lt-start").textContent = "Resume"; return; }
+    if (!phases.length || idx >= phases.length) build();
+    chime(1); timer = setInterval(tick, 1000); this.textContent = "Pause"; show();
+  };
+  $("lt-skip").onclick = function () { if (!phases.length) build(); left = 1; tick(); };
+  $("lt-reset").onclick = function () { stop(); build(); show(); $("lt-phase").textContent = "Ready: Round 1"; };
+  ["lt-rounds", "lt-mins"].forEach(id => $(id).onchange = function () { stop(); build(); show(); $("lt-phase").textContent = "Ready: Round 1"; });
+  build(); show(); $("lt-phase").textContent = "Ready: Round 1";
+  $("lt-next").textContent = "Set rounds to the size of the largest group, then press Start.";
+})();
+</script>
+
+## 👥 Exercise 2: Your Feedback, Your Change (5 min)
 
 ::: {.columns}
 ::: {.column width="55%"}
 ### Task
 
-1. Write `plot_continent(data, cont, yr)`: a histogram of `life_expectancy` for one continent in one year. Test it.
-2. Write a `ui` with a `selectInput()` for continent and a `sliderInput()` for year, and a `plotOutput()`.
-3. Write a `server` that calls `plot_continent()` inside `renderPlot()`.
-4. Run `shinyApp(ui, server)` **in the Console**, not in the worksheet.
+1. Finish your `talk_log`: one row for every other talk in your group.
+2. Build `my_changes`: one row per piece of feedback **you** received, with the change you will make and the rubric row it serves.
+3. Put the **one** change you will make first in row 1.
 :::
 
 ::: {.column width="45%"}
 ### Checklist
 
-* `install.packages("shiny")` once, in the Console.
-* Input IDs in `ui` match `input$...` in `server`.
-* A worksheet chunk that calls `shinyApp()` never finishes rendering.
+* Suggestions are actions, not judgments.
+* A change is something you can do in an hour or less.
+* Then move back to your usual seats.
 :::
 :::
 
 
-# Cycle 4: Lightning Talks, Round 2 + AI Corner {background-color="#2c3e50"}
+# Showcase {background-color="#2c3e50"}
 
-## Lightning Talks, Round 2
+## Project Showcase
 
-* Same format: two minutes; question, data, one figure, one open problem.
-* Keep logging talks in your worksheet's `talk_log`.
-* After the round: one minute with your partner to agree on the **one change** each of you will make before submitting.
+* A few volunteers present on the projector: **three minutes each**, same four points.
+* Audience: one question per talk, aimed at the open problem.
+* Watch for ideas you can borrow: a figure type, a clear question, a data source.
+
+
+# AI Corner and Wrap-Up {background-color="#2c3e50"}
 
 ## AI Corner: The Dashboard That Lost a Factor of 1,000 {background-color="#8e44ad"}
 
@@ -432,7 +452,7 @@ continent_pop(gm, 2019)
 
 ---
 
-## 👥 Paired Exercise 4: AI Audit + Finishing Plan (10 min)
+## 👥 Exercise 3: AI Audit + Finishing Plan (10 min)
 
 ::: {.columns}
 ::: {.column width="55%"}
@@ -452,6 +472,7 @@ continent_pop(gm, 2019)
 * Plan items are concrete and tied to rubric rows.
 :::
 :::
+
 
 
 # Wrap-Up & Next Steps
@@ -507,3 +528,24 @@ All are free online. Keep coding on a project you care about: that is how fluenc
 * Keep proofreading the textbook if you spot something: extra-credit rules are on the syllabus.
 
 *It has been a pleasure learning R with you this semester.*
+
+<style>
+.seat-map { font-size: 0.78em; margin-top: 0.2em; }
+.seat-front { text-align: center; background: #2c3e50; color: #fff; border-radius: 6px; padding: 0.2em; margin-bottom: 0.4em; }
+.seat-row { text-align: center; color: #555; font-style: italic; margin: 0.15em 0; }
+.seat-zones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4em; }
+.seat-zones div { border: 2px solid #57068c; border-radius: 8px; text-align: center; padding: 0.45em 0; background: #f3ecf8; }
+.seat-zones b { display: block; font-size: 1.3em; color: #57068c; }
+.seat-zones span { font-size: 0.9em; }
+.seat-gap { height: 0.7em; }
+.lt-timer { text-align: center; border-radius: 16px; padding: 0.3em 0 0.5em; border: 4px solid #2c3e50; transition: background 0.3s; }
+.lt-timer.present { background: #e8f1fb; border-color: #1f6fb2; }
+.lt-timer.feedback { background: #eaf6ec; border-color: #2e8b57; }
+.lt-timer.warn { border-color: #d9822b; }
+.lt-timer.done { background: #f3ecf8; border-color: #57068c; }
+.lt-phase { font-size: 1.4em; font-weight: bold; }
+.lt-clock { font-size: 7em; font-weight: bold; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.lt-next { font-size: 0.85em; color: #333; margin-bottom: 0.4em; }
+.lt-controls { font-size: 0.6em; }
+.lt-controls select, .lt-controls button { font-size: 1em; margin: 0 0.3em; padding: 0.1em 0.5em; }
+</style>

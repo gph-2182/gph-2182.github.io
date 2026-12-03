@@ -227,7 +227,7 @@ final project rubric.
 | **Wed Nov 18, 11:59 PM** | Dataset proposal: first version pushed (`proposal.md`). |
 | **Wed Nov 25, 11:59 PM** | Dataset proposal: approved version pushed. |
 | **Wed Dec 2** (Week 13) | In-class project workshop. Bring a draft that renders, with your introduction, data preparation, and at least two figures. |
-| **Wed Dec 9** (Week 14) | Lightning presentations: a 2-minute work-in-progress share in class. Not graded as part of the project; counts toward that week's in-class credit. |
+| **Wed Dec 9** (Week 14) | Lightning presentations: a 3-minute work-in-progress share in small groups, with 3 minutes of feedback. Not graded as part of the project; counts toward that week's in-class credit. |
 | **Wed Dec 16, 11:59 PM** | Final submission: last push to your project repository. |
 
 Drop-in help is available in instructor and CA office hours throughout.

@@ -9,10 +9,10 @@ subtitle: "Dec 9, 2026 · 2:00–4:40 PM · Bobst LL138"
 
 ## Topics
 
-- Lightning project presentations (student highlights)
-- Overview of R package development (usethis, devtools, roxygen2)
-- Interactive web dashboards with Shiny
-- Course wrap-up and next steps in advanced statistical data science
+- A short preview of R package development (usethis, devtools, roxygen2) and Shiny dashboards
+- Lightning project talks in small groups: 3 minutes to present, 3 minutes of feedback (bring a charged laptop with your rendered `report.html` open)
+- Project showcase: a few volunteers present to the whole class
+- AI Corner and course wrap-up
 
 ## Materials
 
