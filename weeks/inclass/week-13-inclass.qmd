@@ -1,0 +1,96 @@
+---
+title: "Week 13 In-Class Exercises: Scientific Communication & Project Workshop"
+subtitle: "GPH-GU 2182 · Fall 2026 · Paired Programming"
+author: "YOUR NAME & PARTNER NAME"
+date: "December 2, 2026"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-tools:
+      source: true
+      toggle: false
+      caption: "Source Code"
+---
+
+::: {.callout-note}
+### Instructions
+Work in pairs. One person types (driver), the other reviews and advises (navigator). Swap roles halfway through!
+
+* 📥 **[Download `week-13-inclass.qmd`](https://gph-2182.github.io/weeks/inclass/week-13-inclass.qmd)** to open and edit in RStudio (or use the **`</> Source Code`** button at the top right).
+* Have your **final project** open too: both exercises use it.
+* Render this Quarto document to HTML and push it to your GitHub repository **by the end of class** for participation credit.
+:::
+
+```{r}
+#| label: setup
+#| message: false
+library(dplyr)
+library(purrr)
+```
+
+# Exercise 1: Reproducibility Audit (Cycle 2)
+
+```{r}
+#| label: ex1-data
+# AI-suggested start of a report; it only works on one computer
+ai_code <- c(
+  'rm(list = ls())',
+  'setwd("/Users/maria/Desktop/final project")',
+  'install.packages("tidyverse")',
+  'library(tidyverse)',
+  'states <- read_csv("C:/Users/maria/Downloads/us-states.csv")',
+  'View(states)',
+  'clean <- read_csv("data/us-states.csv")'
+)
+demo_file <- tempfile(fileext = ".qmd")
+writeLines(ai_code, demo_file)
+```
+
+```{r}
+#| label: ex1-repro-check
+# 1. Write check_report(path) that
+#    - stops with an informative message if the file does not exist
+#    - reads the file with readLines(path, warn = FALSE)
+#    - checks each line against these regex patterns with grepl():
+#        setwd    "setwd\\("
+#        install  "install\\.packages\\("
+#        rm_all   "rm\\(list"
+#        abs_path "[\"'](/|~|[A-Za-z]:)"
+#    - returns a tibble with columns problem and lines (the matching line
+#      numbers, e.g. toString(which(grepl(p, code))))
+# 2. Add a fifth pattern that catches View( calls
+# 3. Run check_report(demo_file). Which lines does it flag? Is the last line
+#    (a relative path) correctly left alone?
+# 4. In the CONSOLE (not in this chunk), run check_report() on your own
+#    project's report.qmd. Record what it found here as comments, and say
+#    which hits were real problems and which were false alarms (for example,
+#    the word setwd() in a sentence)
+
+```
+
+# Exercise 2: Peer Review (Cycle 4)
+
+Your partner opens their rendered `report.html` on their own laptop and hands it to you. Read it for about 15 minutes and answer below; then swap. No code needed here.
+
+**Partner's name:**
+
+1. **Question.** In one sentence, what question is this report answering?
+
+    *Your answer:*
+
+2. **Figures.** Which figure is clearest, and which one needs work (labels, units, one clear point)?
+
+    *Your answer:*
+
+3. **AI-use appendix.** Does every entry name a concrete check and what it showed? Which entry is weakest?
+
+    *Your answer:*
+
+4. **Top fix.** What is the single most important fix before Dec 16? Name the rubric row. Add one strength too.
+
+    *Your answer:*
+
+**Fresh-clone test (optional; do after class if time runs short).** In RStudio, clone your own project repository into a new folder (File > New Project > Version Control > Git) and render `report.qmd`. Did it render? If not, what was missing?
+
+*Your answer:*
